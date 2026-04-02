@@ -1,0 +1,126 @@
+name: 'Event ID 13: RegistryEvent (Value Set)'
+description: This Registry event type identifies **Registry value modifications**. The event records the value written for Registry values of type DWORD and QWORD.
+platform: windows
+log_source: Microsoft-Windows-Sysmon
+event_id: '13'
+event_version: '2'
+event_fields:
+- standard_name: Tag
+  standard_type: TBD
+  name: RuleName
+  type: string
+  description: custom tag mapped to event. i.e ATT&CK technique ID
+  sample_value: T1114
+- standard_name: RegistryEventType
+  standard_type: TBD
+  name: EventType
+  type: string
+  description: registry event. Registry values modifications
+  sample_value: SetValue
+- standard_name: EventCreationTime
+  standard_type: TBD
+  name: UtcTime
+  type: date
+  description: Time in UTC when event was created
+  sample_value: 4/11/18 6:04
+- standard_name: ProcessGuid
+  standard_type: TBD
+  name: ProcessGuid
+  type: string
+  description: Process Guid of the process that modified a registry value
+  sample_value: '{A98268C1-95F9-5ACD-0000-001025861000}'
+- standard_name: ProcessId
+  standard_type: TBD
+  name: ProcessId
+  type: integer
+  description: Process ID used by the os to identify the process that that modified a registry value
+  sample_value: '4624'
+- standard_name: ProcessFilePath
+  standard_type: TBD
+  name: Image
+  type: string
+  description: File path of the process that that modified a registry value
+  sample_value: C:\WINDOWS\Explorer.EXE
+- standard_name: RegistryKeyPath
+  standard_type: TBD
+  name: TargetObject
+  type: string
+  description: complete path of the registry key
+  sample_value: HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Notifications\Data\418A073AA3BC3475
+- standard_name: RegistryValueData
+  standard_type: TBD
+  name: Details
+  type: string
+  description: Details added to the registry key
+  sample_value: Binary Data
+- standard_name: UserName
+  standard_type: TBD
+  name: User
+  type: string
+  description: The name of the account that modified a registry value.
+  sample_value: DESKTOP-CQF82L6\pedro
+references:
+- text: Sysmon Source
+  link: https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-13-registryevent-value-set
+- text: TrustedSec Sysmon Community Guide
+  link: https://github.com/trustedsec/SysmonCommunityGuide/blob/master/registry-actions.md
+tags: []
+event_sample:
+  - format: friendly view
+    sample: |-
+      Log Name:      Microsoft-Windows-Sysmon/Operational
+      Source:        Microsoft-Windows-Sysmon
+      Date:          9/22/2022 5:33:04 PM
+      Event ID:      13
+      Task Category: Registry value set (rule: RegistryEvent)
+      Level:         Information
+      Keywords:      
+      User:          SYSTEM
+      Computer:      pedro-computer
+      Description:
+      The description for Event ID 13 from source Microsoft-Windows-Sysmon cannot be found. Either the component that raises this event is not installed on your local computer or the installation is corrupted. You can install or repair the component on the local computer.
+      If the event originated on another computer, the display information had to be saved with the event.
+      The following information was included with the event: 
+
+      -
+      SetValue
+      2022-09-23 00:33:04.402
+      EV_RenderedValue_3.00
+      2604
+      C:\Windows\Explorer.EXE
+      HKU\S-1-5-21-3768430097-3400800235-1714852860-1002\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\Count\HRZR_PGYFRFFVBA
+      Binary Data
+      PEDRO-COMPUTER\pedro
+
+      The publisher has been disabled and its resource is not available. This usually occurs when the publisher is in the process of being uninstalled or upgraded
+  - format: xml
+    sample: |-
+      <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+        <System>
+          <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+          <EventID>13</EventID>
+          <Version>2</Version>
+          <Level>4</Level>
+          <Task>13</Task>
+          <Opcode>0</Opcode>
+          <Keywords>0x8000000000000000</Keywords>
+          <TimeCreated SystemTime="2022-09-23T00:33:04.404278400Z" />
+          <EventRecordID>2531020</EventRecordID>
+          <Correlation />
+          <Execution ProcessID="6152" ThreadID="7900" />
+          <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+          <Computer>pedro-computer</Computer>
+          <Security UserID="S-1-5-18" />
+        </System>
+        <EventData>
+          <Data Name="RuleName">-</Data>
+          <Data Name="EventType">SetValue</Data>
+          <Data Name="UtcTime">2022-09-23 00:33:04.402</Data>
+          <Data Name="ProcessGuid">{564ff025-e161-62f6-ad03-000000000500}</Data>
+          <Data Name="ProcessId">2604</Data>
+          <Data Name="Image">C:\Windows\Explorer.EXE</Data>
+          <Data Name="TargetObject">HKU\S-1-5-21-3768430097-3400800235-1714852860-1002\Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{CEBFF5CD-ACE2-4F4F-9178-9926F41749EA}\Count\HRZR_PGYFRFFVBA</Data>
+          <Data Name="Details">Binary Data</Data>
+          <Data Name="User">PEDRO-COMPUTER\pedro</Data>
+        </EventData>
+      </Event>

@@ -1,0 +1,25 @@
+# Ambiente virtual
+.venv/
+
+# Banco de dados gerado
+database/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Variáveis de ambiente
+.env
+
+# VSCode
+.vscode/
+
+# Logs
+*.log
+
+# Distribuição Python
+*.egg-info/
+dist/
+build/

@@ -1,0 +1,183 @@
+name: 'Event ID 7: Image loaded'
+description: The **image loaded** event logs when a module is loaded in a specific process. This event is disabled by default and needs to be configured with the -l option. It indicates the process in which the module is loaded, hashes and signature information. The signature is created asynchronously for performance reasons and indicates if the file was removed after loading. This event should be configured carefully, as monitoring all image load events will generate a large number of events.
+platform: windows
+log_source: Microsoft-Windows-Sysmon
+event_id: '7'
+event_version: '3'
+event_fields:
+- standard_name: Tag
+  standard_type: TBD
+  name: RuleName
+  type: string
+  description: custom tag mapped to event. i.e ATT&CK technique ID
+  sample_value: T1114
+- standard_name: EventCreationTime
+  standard_type: TBD
+  name: UtcTime
+  type: date
+  description: Time in UTC when event was created
+  sample_value: 4/11/18 5:46
+- standard_name: ProcessGuid
+  standard_type: TBD
+  name: ProcessGuid
+  type: string
+  description: Process Guid of the process that loaded the image
+  sample_value: '{A98268C1-A12A-5ACD-0000-0010E4C8B300}'
+- standard_name: ProcessId
+  standard_type: TBD
+  name: ProcessId
+  type: integer
+  description: Process ID used by the os to identify the process that loaded the image
+  sample_value: '3532'
+- standard_name: ProcessFilePath
+  standard_type: TBD
+  name: Image
+  type: string
+  description: File path of the process that loaded the image
+  sample_value: C:\Windows\System32\cmd.exe
+- standard_name: ModulePath
+  standard_type: TBD
+  name: ImageLoaded
+  type: string
+  description: full path of the image loaded
+  sample_value: C:\Windows\System32\msvcrt.dll
+- standard_name: FileVersion
+  standard_type: TBD
+  name: FileVersion
+  type: string
+  description: Version of the image loaded
+  sample_value: 7.0.16299.125 (WinBuild.160101.0800)
+- standard_name: FileDescription
+  standard_type: TBD
+  name: Description
+  type: string
+  description: Description of the image loaded
+  sample_value: Windows NT CRT DLL
+- standard_name: FileProduct
+  standard_type: TBD
+  name: Product
+  type: string
+  description: Product name the image loaded belongs to
+  sample_value: Microsoft® Windows® Operating System
+- standard_name: FileCompany
+  standard_type: TBD
+  name: Company
+  type: string
+  description: Company name the image loaded belongs to
+  sample_value: Microsoft Corporation
+- standard_name: FileNameOriginal
+  standard_type: TBD
+  name: OriginalFileName
+  type: string
+  description: original file name
+  sample_value: '?'
+- standard_name: TBD
+  standard_type: TBD
+  name: Hashes
+  type: string
+  description: hash is a full hash of the file with the algorithms in the HashType field
+  sample_value: SHA1=AEB9839D02C99A3E7EED1F12671C3F827221EDF8, MD5=68195105C7D9A2B5DF5BB82ECA521092, SHA256=556FF2B03495E2117223E5697B54253F30BD10ED3C67468947D79945168A624A, IMPHASH=C16CC99941EF5E18707133A2532B7D0C
+- standard_name: ModuleIsSigned
+  standard_type: TBD
+  name: Signed
+  type: boolean
+  description: is the image loaded signed
+  sample_value: 'TRUE'
+- standard_name: ModuleSignature
+  standard_type: TBD
+  name: Signature
+  type: string
+  description: The signer
+  sample_value: Microsoft Corporation
+- standard_name: ModuleSignatureStatus
+  standard_type: TBD
+  name: SignatureStatus
+  type: string
+  description: status of the signature (i.e valid)
+  sample_value: Valid
+- standard_name: ActorUserName
+  standard_type: TBD
+  name: User
+  type: string
+  description: Name of the account that loaded the image.
+  sample_value: NT AUTHORITY\SYSTEM
+references:
+- text: Sysmon Source
+  link: https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-7-image-loaded
+- text: TrustedSec Sysmon Community Guide
+  link: https://github.com/trustedsec/SysmonCommunityGuide/blob/master/image-loading.md
+tags: []
+event_sample:
+- format: friendly view
+  sample: |-
+    Log Name:      Microsoft-Windows-Sysmon/Operational
+    Source:        Microsoft-Windows-Sysmon
+    Date:          9/22/2022 5:21:03 PM
+    Event ID:      7
+    Task Category: Image loaded (rule: ImageLoad)
+    Level:         Information
+    Keywords:      
+    User:          SYSTEM
+    Computer:      pedro-computer
+    Description:
+    The description for Event ID 7 from source Microsoft-Windows-Sysmon cannot be found. Either the component that raises this event is not installed on your local computer or the installation is corrupted. You can install or repair the component on the local computer.
+    If the event originated on another computer, the display information had to be saved with the event.
+    The following information was included with the event: 
+
+    -
+    2022-09-23 00:21:03.645
+    EV_RenderedValue_2.00
+    3988
+    C:\Windows\System32\sppsvc.exe
+    C:\Windows\System32\sspicli.dll
+    10.0.18362.1 (WinBuild.160101.0800)
+    Security Support Provider Interface
+    Microsoft® Windows® Operating System
+    Microsoft Corporation
+    sspicli.dll
+    SHA1=7965D4A2E57A263621662A921B7270B7B773FFEF,MD5=3E966F088D46A0EB482E3DC4AF266C0F,SHA256=106C7873DB17E4542022245EEA148F815CE547C36523861DDDB50103C65D8B07,IMPHASH=1A813D04520E602A9E31CB5E06F81D1D
+    true
+    Microsoft Windows
+    Valid
+    NT AUTHORITY\NETWORK SERVICE
+
+    The publisher has been disabled and its resource is not available. This usually occurs when the publisher is in the process of being uninstalled or upgraded
+
+- format: xml
+  sample: |-
+    <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+      <System>
+        <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+        <EventID>7</EventID>
+        <Version>3</Version>
+        <Level>4</Level>
+        <Task>7</Task>
+        <Opcode>0</Opcode>
+        <Keywords>0x8000000000000000</Keywords>
+        <TimeCreated SystemTime="2022-09-23T00:21:03.653150900Z" />
+        <EventRecordID>2480492</EventRecordID>
+        <Correlation />
+        <Execution ProcessID="6152" ThreadID="7900" />
+        <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+        <Computer>pedro-computer</Computer>
+        <Security UserID="S-1-5-18" />
+      </System>
+      <EventData>
+        <Data Name="RuleName">-</Data>
+        <Data Name="UtcTime">2022-09-23 00:21:03.645</Data>
+        <Data Name="ProcessGuid">{564ff025-fbd0-632c-df07-000000000500}</Data>
+        <Data Name="ProcessId">3988</Data>
+        <Data Name="Image">C:\Windows\System32\sppsvc.exe</Data>
+        <Data Name="ImageLoaded">C:\Windows\System32\sspicli.dll</Data>
+        <Data Name="FileVersion">10.0.18362.1 (WinBuild.160101.0800)</Data>
+        <Data Name="Description">Security Support Provider Interface</Data>
+        <Data Name="Product">Microsoft® Windows® Operating System</Data>
+        <Data Name="Company">Microsoft Corporation</Data>
+        <Data Name="OriginalFileName">sspicli.dll</Data>
+        <Data Name="Hashes">SHA1=7965D4A2E57A263621662A921B7270B7B773FFEF,MD5=3E966F088D46A0EB482E3DC4AF266C0F,SHA256=106C7873DB17E4542022245EEA148F815CE547C36523861DDDB50103C65D8B07,IMPHASH=1A813D04520E602A9E31CB5E06F81D1D</Data>
+        <Data Name="Signed">true</Data>
+        <Data Name="Signature">Microsoft Windows</Data>
+        <Data Name="SignatureStatus">Valid</Data>
+        <Data Name="User">NT AUTHORITY\NETWORK SERVICE</Data>
+      </EventData>
+    </Event>

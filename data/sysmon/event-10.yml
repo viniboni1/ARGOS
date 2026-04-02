@@ -1,0 +1,158 @@
+name: 'Event ID 10: ProcessAccess'
+description: The **process accessed** event reports when a process opens another process, an operation that's often followed by information queries or reading and writing the address space of the target process. This enables detection of hacking tools that read the memory contents of processes like Local Security Authority (Lsass.exe) in order to steal credentials for use in Pass-the-Hash attacks. Enabling it can generate significant amounts of logging if there are diagnostic utilities active that repeatedly open processes to query their state, so it generally should only be done so with filters that remove expected accesses.
+platform: windows
+log_source: Microsoft-Windows-Sysmon
+event_id: '10'
+event_version: '3'
+event_fields:
+- standard_name: Tag
+  standard_type: TBD
+  name: RuleName
+  type: string
+  description: custom tag mapped to event. i.e ATT&CK technique ID
+  sample_value: T1114
+- standard_name: EventCreationTime
+  standard_type: TBD
+  name: UtcTime
+  type: date
+  description: Time in UTC when event was created
+  sample_value: 4/11/18 5:18
+- standard_name: ProcessGuid
+  standard_type: TBD
+  name: SourceProcessGuid
+  type: string
+  description: Process Guid of the source process that opened another process. It is derived from a truncated part of the machine GUID, the process start-time and the process token ID.
+  sample_value: '{A98268C1-9587-5ACD-0000-001004C40000}'
+- standard_name: ProcessId
+  standard_type: TBD
+  name: SourceProcessId
+  type: integer
+  description: Process ID used by the os to identify the source process that opened another process. Derived partially from the EPROCESS kernel structure
+  sample_value: '916'
+- standard_name: ThreadId
+  standard_type: TBD
+  name: SourceThreadId
+  type: integer
+  description: ID of the specific thread inside of the source process that opened another process
+  sample_value: '2804'
+- standard_name: ProcessFilePath
+  standard_type: TBD
+  name: SourceImage
+  type: string
+  description: File path of the source process that created a thread in another process
+  sample_value: C:\WINDOWS\system32\svchost.exe
+- standard_name: TargetProcessGuid
+  standard_type: TBD
+  name: TargetProcessGuid
+  type: string
+  description: Process Guid of the target process
+  sample_value: '{A98268C1-9597-5ACD-0000-00101D690200}'
+- standard_name: TargetProcessId
+  standard_type: TBD
+  name: TargetProcessId
+  type: integer
+  description: Process ID used by the os to identify the target process
+  sample_value: '2288'
+- standard_name: TargetProcessFilePath
+  standard_type: TBD
+  name: TargetImage
+  type: string
+  description: File path of the target process
+  sample_value: C:\ProgramData\Microsoft\Windows Defender\platform\4.12.17007.18022-0\MsMpEng.exe
+- standard_name: ProcessGrantedAccess
+  standard_type: TBD
+  name: GrantedAccess
+  type: string
+  description: The access flags (bitmask) associated with the process rights requested for the target process
+  sample_value: '0x1000'
+- standard_name: ProcessCallTrace
+  standard_type: TBD
+  name: CallTrace
+  type: string
+  description: Stack trace of where open process is called. Included is the DLL and the relative virtual address of the functions in the call stack right before the open process call
+  sample_value: C:\WINDOWS\SYSTEM32\ntdll.dll+a0344
+- standard_name: TBD
+  standard_type: TBD
+  name: SourceUser
+  type: string
+  description: Name of the account of the source process that created a thread in another process.
+  sample_value: NT AUTHORITY\SYSTEM
+- standard_name: TBD
+  standard_type: TBD
+  name: TargetUser
+  type: string
+  description: Name of the account of the target process
+  sample_value: DESKTOP-4FPBTEN\pedro
+references:
+- text: Sysmon Source
+  link: https://docs.microsoft.com/en-us/sysinternals/downloads/sysmon#event-id-10-processaccess
+- text: TrustedSec Sysmon Community Guide
+  link: https://github.com/trustedsec/SysmonCommunityGuide/blob/master/process-access.md
+tags: []
+event_sample:
+- format: friendly view
+  sample: |-
+    Log Name:      Microsoft-Windows-Sysmon/Operational
+    Source:        Microsoft-Windows-Sysmon
+    Date:          9/22/2022 5:28:45 PM
+    Event ID:      10
+    Task Category: Process accessed (rule: ProcessAccess)
+    Level:         Information
+    Keywords:      
+    User:          SYSTEM
+    Computer:      pedro-computer
+    Description:
+    The description for Event ID 10 from source Microsoft-Windows-Sysmon cannot be found. Either the component that raises this event is not installed on your local computer or the installation is corrupted. You can install or repair the component on the local computer.
+    If the event originated on another computer, the display information had to be saved with the event.
+    The following information was included with the event: 
+
+    -
+    2022-09-23 00:28:45.094
+    EV_RenderedValue_2.00
+    884
+    1132
+    C:\Windows\system32\svchost.exe
+    EV_RenderedValue_6.00
+    1680
+    C:\Windows\System32\VBoxService.exe
+    4096
+    C:\Windows\SYSTEM32\ntdll.dll+9c524|C:\Windows\System32\KERNELBASE.dll+6a685|c:\windows\system32\lsm.dll+ef13|C:\Windows\System32\RPCRT4.dll+76963|C:\Windows\System32\RPCRT4.dll+da036|C:\Windows\System32\RPCRT4.dll+37a5c|C:\Windows\System32\RPCRT4.dll+548d8|C:\Windows\System32\RPCRT4.dll+2c931|C:\Windows\System32\RPCRT4.dll+2c1eb|C:\Windows\System32\RPCRT4.dll+1a86f|C:\Windows\System32\RPCRT4.dll+19d1a|C:\Windows\System32\RPCRT4.dll+19301|C:\Windows\System32\RPCRT4.dll+18d6e|C:\Windows\System32\RPCRT4.dll+169a5|C:\Windows\SYSTEM32\ntdll.dll+333fd|C:\Windows\SYSTEM32\ntdll.dll+34152|C:\Windows\System32\KERNEL32.DLL+17944|C:\Windows\SYSTEM32\ntdll.dll+6ce71
+    NT AUTHORITY\SYSTEM
+    NT AUTHORITY\SYSTEM
+
+    The publisher has been disabled and its resource is not available. This usually occurs when the publisher is in the process of being uninstalled or upgraded
+- format: xml
+  sample: |-
+    <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+      <System>
+        <Provider Name="Microsoft-Windows-Sysmon" Guid="{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" />
+        <EventID>10</EventID>
+        <Version>3</Version>
+        <Level>4</Level>
+        <Task>10</Task>
+        <Opcode>0</Opcode>
+        <Keywords>0x8000000000000000</Keywords>
+        <TimeCreated SystemTime="2022-09-23T00:28:45.111072500Z" />
+        <EventRecordID>2511752</EventRecordID>
+        <Correlation />
+        <Execution ProcessID="6152" ThreadID="7900" />
+        <Channel>Microsoft-Windows-Sysmon/Operational</Channel>
+        <Computer>pedro-computer</Computer>
+        <Security UserID="S-1-5-18" />
+      </System>
+      <EventData>
+        <Data Name="RuleName">-</Data>
+        <Data Name="UtcTime">2022-09-23 00:28:45.094</Data>
+        <Data Name="SourceProcessGUID">{564ff025-d426-62f6-1200-000000000500}</Data>
+        <Data Name="SourceProcessId">884</Data>
+        <Data Name="SourceThreadId">1132</Data>
+        <Data Name="SourceImage">C:\Windows\system32\svchost.exe</Data>
+        <Data Name="TargetProcessGUID">{564ff025-d42c-62f6-2a00-000000000500}</Data>
+        <Data Name="TargetProcessId">1680</Data>
+        <Data Name="TargetImage">C:\Windows\System32\VBoxService.exe</Data>
+        <Data Name="GrantedAccess">0x1000</Data>
+        <Data Name="CallTrace">C:\Windows\SYSTEM32\ntdll.dll+9c524|C:\Windows\System32\KERNELBASE.dll+6a685|c:\windows\system32\lsm.dll+ef13|C:\Windows\System32\RPCRT4.dll+76963|C:\Windows\System32\RPCRT4.dll+da036|C:\Windows\System32\RPCRT4.dll+37a5c|C:\Windows\System32\RPCRT4.dll+548d8|C:\Windows\System32\RPCRT4.dll+2c931|C:\Windows\System32\RPCRT4.dll+2c1eb|C:\Windows\System32\RPCRT4.dll+1a86f|C:\Windows\System32\RPCRT4.dll+19d1a|C:\Windows\System32\RPCRT4.dll+19301|C:\Windows\System32\RPCRT4.dll+18d6e|C:\Windows\System32\RPCRT4.dll+169a5|C:\Windows\SYSTEM32\ntdll.dll+333fd|C:\Windows\SYSTEM32\ntdll.dll+34152|C:\Windows\System32\KERNEL32.DLL+17944|C:\Windows\SYSTEM32\ntdll.dll+6ce71</Data>
+        <Data Name="SourceUser">NT AUTHORITY\SYSTEM</Data>
+        <Data Name="TargetUser">NT AUTHORITY\SYSTEM</Data>
+      </EventData>
+    </Event>
